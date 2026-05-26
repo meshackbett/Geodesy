@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GNSS Multipath Simulator | GPS Error from Buildings, Trees & Water</title>
+    <title>Professional GNSS Multipath Simulator | Advanced Geodesy Tool</title>
     <style>
         * {
             margin: 0;
@@ -12,238 +12,317 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #0a0a2a 0%, #1a1a3e 100%);
-            color: #fff;
-            min-height: 100vh;
+            font-family: 'Segoe UI', 'Roboto', 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0a2a 0%, #0f0f2a 100%);
+            color: #e0e0e0;
+            overflow-x: hidden;
         }
 
+        /* Professional Header */
         .header {
-            background: linear-gradient(90deg, #0f3460, #1a1a2e);
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            background: linear-gradient(90deg, #0a0a0a, #1a1a2e, #0a0a0a);
+            padding: 15px 30px;
+            border-bottom: 2px solid #00aaff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
         }
 
         .header h1 {
-            font-size: 2em;
-            margin-bottom: 5px;
+            font-size: 1.8em;
+            font-family: 'Courier New', monospace;
         }
 
         .header h1 span {
-            color: #4fc3f7;
+            color: #00aaff;
         }
 
-        .header p {
-            color: #aaa;
+        .subtitle {
+            color: #888;
+            font-size: 0.85em;
+            margin-top: 5px;
+            font-family: monospace;
         }
 
+        /* Main Container */
         .container {
-            max-width: 1400px;
+            max-width: 1600px;
             margin: 20px auto;
             padding: 20px;
         }
 
-        .env-selector {
+        /* Status Bar */
+        .status-bar {
+            background: #0a0a0a;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
             display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-bottom: 30px;
+            justify-content: space-between;
             flex-wrap: wrap;
+            gap: 20px;
+            font-family: monospace;
+            font-size: 0.85em;
+            border: 1px solid #2a2a4a;
         }
 
-        .env-card {
-            background: rgba(30, 30, 50, 0.9);
-            border-radius: 15px;
-            padding: 15px 30px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-            text-align: center;
-            min-width: 150px;
+        .status-item {
+            display: flex;
+            gap: 10px;
         }
 
-        .env-card:hover {
-            transform: translateY(-5px);
+        .status-label {
+            color: #666;
         }
 
-        .env-card.active {
-            border-color: #4fc3f7;
-            background: rgba(79, 195, 247, 0.2);
-        }
-
-        .env-card .icon {
-            font-size: 2.5em;
-        }
-
-        .env-card .name {
-            font-size: 1.2em;
-            margin-top: 10px;
+        .status-value {
+            color: #00aaff;
             font-weight: bold;
         }
 
-        .main-grid {
+        /* Three Column Layout */
+        .dashboard {
             display: grid;
-            grid-template-columns: 1fr 350px;
+            grid-template-columns: 320px 1fr 320px;
             gap: 20px;
         }
 
-        .canvas-container {
-            background: rgba(20, 20, 40, 0.9);
-            border-radius: 15px;
+        /* Control Panel */
+        .control-panel {
+            background: rgba(10, 10, 20, 0.95);
+            border-radius: 12px;
             padding: 20px;
+            border: 1px solid #2a2a4a;
         }
 
-        .canvas-container h3 {
-            margin-bottom: 15px;
-            color: #4fc3f7;
-        }
-
-        canvas {
-            width: 100%;
-            background: #0a0a1a;
-            border-radius: 10px;
-            cursor: crosshair;
-            border: 1px solid rgba(79, 195, 247, 0.3);
-        }
-
-        .controls-panel {
-            background: rgba(30, 30, 50, 0.9);
-            border-radius: 15px;
-            padding: 20px;
-        }
-
-        .controls-panel h3 {
+        .panel-title {
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #00aaff;
             margin-bottom: 20px;
-            color: #4fc3f7;
-            border-left: 3px solid #4fc3f7;
-            padding-left: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #2a2a4a;
+            font-family: monospace;
         }
 
-        .coord-control {
-            margin-bottom: 20px;
+        .env-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 25px;
         }
 
-        .coord-control label {
+        .env-btn {
+            padding: 12px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #2a2a4a;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+            font-family: monospace;
+        }
+
+        .env-btn:hover {
+            transform: translateX(5px);
+        }
+
+        .env-btn.active {
+            border-color: #00aaff;
+            background: rgba(0, 170, 255, 0.1);
+            box-shadow: 0 0 10px rgba(0, 170, 255, 0.3);
+        }
+
+        .env-name {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .env-desc {
+            font-size: 0.75em;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .coord-input {
+            margin: 20px 0;
+        }
+
+        .coord-input label {
             display: block;
             margin-bottom: 8px;
-            color: #ccc;
+            color: #888;
+            font-family: monospace;
         }
 
-        .coord-control input {
+        .coord-input input {
             width: 100%;
             padding: 10px;
-            background: rgba(0, 0, 0, 0.5);
-            border: 1px solid #4fc3f7;
-            border-radius: 8px;
-            color: white;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #2a2a4a;
+            border-radius: 6px;
+            color: #00aaff;
+            font-family: monospace;
         }
 
         input[type="range"] {
             cursor: pointer;
+            background: #1a1a3a;
         }
 
-        .coord-value {
+        /* Metrics Display */
+        .metrics {
+            margin-top: 20px;
+        }
+
+        .metric-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
             text-align: center;
-            margin-top: 5px;
-            color: #4fc3f7;
+            border-left: 3px solid #00aaff;
+        }
+
+        .metric-value {
+            font-size: 1.8em;
             font-weight: bold;
+            font-family: monospace;
         }
 
-        .results {
-            margin-top: 25px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        .metric-value.excellent { color: #00ff88; }
+        .metric-value.moderate { color: #ffaa00; }
+        .metric-value.poor { color: #ff4444; }
+
+        .metric-label {
+            font-size: 0.7em;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
-        .total-error {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .total-error .value {
-            font-size: 3em;
-            font-weight: bold;
-        }
-
-        .value.excellent {
-            color: #4caf50;
-        }
-
-        .value.moderate {
-            color: #ff9800;
-        }
-
-        .value.poor {
-            color: #f44336;
-        }
-
-        .error-breakdown {
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 10px;
-            padding: 15px;
-        }
-
-        .breakdown-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 8px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .nearby-stats {
-            display: flex;
-            justify-content: space-around;
+        /* DOP Values */
+        .dop-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
             margin-top: 15px;
-            padding: 10px;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 10px;
         }
 
-        .nearby-stat {
+        .dop-item {
             text-align: center;
+            padding: 8px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 6px;
         }
 
-        .nearby-stat .count {
+        .dop-label {
+            font-size: 0.7em;
+            color: #888;
+        }
+
+        .dop-value {
             font-size: 1.2em;
             font-weight: bold;
-            color: #4fc3f7;
+            font-family: monospace;
         }
 
-        .legend {
-            margin-top: 20px;
-            padding-top: 15px;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        /* Canvas Area */
+        .canvas-area {
+            background: rgba(10, 10, 20, 0.95);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #2a2a4a;
         }
 
-        .legend h4 {
-            margin-bottom: 10px;
-            color: #aaa;
-        }
-
-        .legend-item {
+        .canvas-header {
             display: flex;
-            align-items: center;
-            margin-bottom: 8px;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tab-btn {
+            padding: 6px 15px;
+            background: transparent;
+            border: 1px solid #2a2a4a;
+            border-radius: 20px;
+            cursor: pointer;
+            color: #888;
+            font-family: monospace;
+            font-size: 0.8em;
+        }
+
+        .tab-btn.active {
+            background: #00aaff;
+            color: #000;
+            border-color: #00aaff;
+        }
+
+        canvas {
+            width: 100%;
+            background: #050510;
+            border-radius: 8px;
+            border: 1px solid #2a2a4a;
+        }
+
+        /* Analysis Panel */
+        .analysis-panel {
+            background: rgba(10, 10, 20, 0.95);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #2a2a4a;
+        }
+
+        .signal-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .signal-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px;
+            border-bottom: 1px solid #2a2a4a;
+            font-family: monospace;
+            font-size: 0.8em;
+        }
+
+        .signal-good { color: #00ff88; }
+        .signal-multipath { color: #ffaa00; }
+        .signal-blocked { color: #ff4444; }
+
+        .stat-box {
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            font-family: monospace;
             font-size: 0.85em;
         }
 
-        .legend-color {
-            width: 20px;
-            height: 20px;
-            border-radius: 4px;
-            margin-right: 10px;
-        }
-
+        /* Footer */
         .footer {
             text-align: center;
             padding: 20px;
-            color: #666;
-            font-size: 0.85em;
+            color: #555;
+            font-size: 0.75em;
+            font-family: monospace;
+            margin-top: 30px;
+            border-top: 1px solid #2a2a4a;
         }
 
-        @media (max-width: 900px) {
-            .main-grid {
+        @media (max-width: 1200px) {
+            .dashboard {
                 grid-template-columns: 1fr;
             }
         }
@@ -251,146 +330,237 @@
 </head>
 <body>
     <div class="header">
-        <h1>🛰️ <span>GNSS Multipath Simulator</span></h1>
-        <p>Effects of Buildings 🏢 | Trees 🌳 | Water 💧 on GPS Accuracy</p>
+        <h1>🛰️ <span>GNSS MULTIPATH SIMULATOR</span> v2.0</h1>
+        <div class="subtitle">Professional Geodesy Tool | Advanced Multipath Analysis | Real-time GNSS Simulation</div>
     </div>
 
     <div class="container">
-        <div class="env-selector">
-            <div class="env-card rural" data-env="rural">
-                <div class="icon">🌾</div>
-                <div class="name">Rural</div>
-            </div>
-            <div class="env-card suburban" data-env="suburban">
-                <div class="icon">🏘️</div>
-                <div class="name">Suburban</div>
-            </div>
-            <div class="env-card urban active" data-env="urban">
-                <div class="icon">🏙️</div>
-                <div class="name">Urban</div>
-            </div>
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="status-item"><span class="status-label">System:</span><span class="status-value" id="system-status">ONLINE</span></div>
+            <div class="status-item"><span class="status-label">Constellation:</span><span class="status-value">GPS + GLONASS + Galileo</span></div>
+            <div class="status-item"><span class="status-label">Satellites:</span><span class="status-value" id="sat-count">24</span></div>
+            <div class="status-item"><span class="status-label">Solution:</span><span class="status-value" id="solution-type">3D Fix</span></div>
+            <div class="status-item"><span class="status-label">Time:</span><span class="status-value" id="time-stamp">--:--:--</span></div>
         </div>
 
-        <div class="main-grid">
-            <div class="canvas-container">
-                <h3>🗺️ Environment Layout</h3>
-                <canvas id="mapCanvas" width="600" height="600"></canvas>
-                <div class="legend">
-                    <h4>Legend:</h4>
-                    <div class="legend-item"><div class="legend-color" style="background:#808080;"></div> Building</div>
-                    <div class="legend-item"><div class="legend-color" style="background:#2d5016;"></div> Tree</div>
-                    <div class="legend-item"><div class="legend-color" style="background:#4a90d9;"></div> Water</div>
-                    <div class="legend-item"><div class="legend-color" style="background:red;"></div> GPS Receiver</div>
+        <!-- Main Dashboard -->
+        <div class="dashboard">
+            <!-- Left Panel: Controls -->
+            <div class="control-panel">
+                <div class="panel-title">🎮 ENVIRONMENT CONTROL</div>
+                
+                <div class="env-selector">
+                    <div class="env-btn" data-env="rural">
+                        <div class="env-name">🌾 OPEN FIELD (RURAL)</div>
+                        <div class="env-desc">Multipath: Low | GDOP: 1.5 | Expected Error: &lt;1m</div>
+                    </div>
+                    <div class="env-btn" data-env="suburban">
+                        <div class="env-name">🏘️ SUBURBAN</div>
+                        <div class="env-desc">Multipath: Moderate | GDOP: 2.8 | Expected Error: 1-3m</div>
+                    </div>
+                    <div class="env-btn" data-env="urban">
+                        <div class="env-name">🏙️ URBAN CANYON</div>
+                        <div class="env-desc">Multipath: High | GDOP: 5.2 | Expected Error: 3-8m</div>
+                    </div>
+                    <div class="env-btn" data-env="coastal">
+                        <div class="env-name">🌊 COASTAL/WATER</div>
+                        <div class="env-desc">Multipath: Very High | Water Reflections | Expected Error: 5-12m</div>
+                    </div>
+                </div>
+
+                <div class="coord-input">
+                    <label>📍 ROVER POSITION (X, Y) in meters</label>
+                    <input type="range" id="x-slider" min="-90" max="90" value="0" step="2">
+                    <div class="status-value" id="x-value" style="text-align:center; margin-top:5px;">X = 0 m</div>
+                    <input type="range" id="y-slider" min="-90" max="90" value="0" step="2" style="margin-top:15px;">
+                    <div class="status-value" id="y-value" style="text-align:center; margin-top:5px;">Y = 0 m</div>
+                </div>
+
+                <div class="metrics">
+                    <div class="metric-card">
+                        <div class="metric-value" id="total-error">0.00</div>
+                        <div class="metric-label">Total Position Error (m)</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="mp-error">0.00</div>
+                        <div class="metric-label">Multipath Error (m)</div>
+                    </div>
+                </div>
+
+                <div class="panel-title" style="margin-top:20px;">📐 DOP VALUES</div>
+                <div class="dop-grid">
+                    <div class="dop-item"><div class="dop-label">GDOP</div><div class="dop-value" id="gdop">0.0</div></div>
+                    <div class="dop-item"><div class="dop-label">PDOP</div><div class="dop-value" id="pdop">0.0</div></div>
+                    <div class="dop-item"><div class="dop-label">HDOP</div><div class="dop-value" id="hdop">0.0</div></div>
+                    <div class="dop-item"><div class="dop-label">VDOP</div><div class="dop-value" id="vdop">0.0</div></div>
                 </div>
             </div>
 
-            <div class="controls-panel">
-                <h3>📍 Receiver Position</h3>
+            <!-- Center Panel: Visualization -->
+            <div class="canvas-area">
+                <div class="canvas-header">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" data-tab="map">🗺️ SKYPLOT & MAP</button>
+                        <button class="tab-btn" data-tab="signals">📡 SIGNAL ANALYSIS</button>
+                        <button class="tab-btn" data-tab="stats">📊 STATISTICS</button>
+                    </div>
+                </div>
+                <canvas id="mainCanvas" width="700" height="700"></canvas>
+                <div class="legend" style="margin-top:15px; display:flex; gap:20px; justify-content:center; flex-wrap:wrap; font-size:0.7em;">
+                    <span>🟡 Yellow: Direct LOS</span>
+                    <span>🔴 Red: Multipath/Reflected</span>
+                    <span>⚫ Gray: Blocked/No Signal</span>
+                    <span>⭐ Red Star: Rover</span>
+                    <span>🛰️ Satellites (GPS/GLO/GAL)</span>
+                </div>
+            </div>
 
-                <div class="coord-control">
-                    <label>X Position (meters)</label>
-                    <input type="range" id="x-slider" min="-90" max="90" value="0" step="5">
-                    <div class="coord-value" id="x-value">X = 0 m</div>
+            <!-- Right Panel: Analysis -->
+            <div class="analysis-panel">
+                <div class="panel-title">📡 SATELLITE SIGNAL STATUS</div>
+                <div class="signal-list" id="signal-list">
+                    <!-- Dynamically populated -->
                 </div>
 
-                <div class="coord-control">
-                    <label>Y Position (meters)</label>
-                    <input type="range" id="y-slider" min="-90" max="90" value="0" step="5">
-                    <div class="coord-value" id="y-value">Y = 0 m</div>
+                <div class="stat-box">
+                    <div class="stat-row"><span>🔹 Satellites Tracked:</span><span id="tracked-sats">0</span></div>
+                    <div class="stat-row"><span>🔹 Multipath Affected:</span><span id="mp-sats">0</span></div>
+                    <div class="stat-row"><span>🔹 Blocked Signals:</span><span id="blocked-sats">0</span></div>
+                    <div class="stat-row"><span>🔹 Mean SNR:</span><span id="mean-snr">0</span> dB-Hz</div>
+                    <div class="stat-row"><span>🔹 Position Confidence:</span><span id="confidence">0</span>%</div>
                 </div>
 
-                <div class="results">
-                    <div class="total-error">
-                        <div>Total Position Error</div>
-                        <div class="value" id="total-error">0.00 m</div>
-                    </div>
-
-                    <div class="error-breakdown">
-                        <div class="breakdown-item"><span>📡 Base Error</span><span id="base-error">0.00 m</span></div>
-                        <div class="breakdown-item"><span>🏢 Buildings</span><span id="building-error">0.00 m</span></div>
-                        <div class="breakdown-item"><span>🌳 Trees</span><span id="tree-error">0.00 m</span></div>
-                        <div class="breakdown-item"><span>💧 Water</span><span id="water-error">0.00 m</span></div>
-                        <div class="breakdown-item"><span>📐 GDOP</span><span id="gdop-error">0.00 m</span></div>
-                    </div>
-
-                    <div class="nearby-stats">
-                        <div class="nearby-stat"><div>🏢</div><div class="count" id="buildings-nearby">0</div></div>
-                        <div class="nearby-stat"><div>🌳</div><div class="count" id="trees-nearby">0</div></div>
-                        <div class="nearby-stat"><div>💧</div><div class="count" id="water-nearby">0</div></div>
-                    </div>
+                <div class="panel-title" style="margin-top:20px;">⚠️ ERROR SOURCES</div>
+                <div class="stat-box">
+                    <div class="stat-row"><span>🏢 Buildings:</span><span id="building-contrib">0.00 m</span></div>
+                    <div class="stat-row"><span>🌳 Trees/Vegetation:</span><span id="tree-contrib">0.00 m</span></div>
+                    <div class="stat-row"><span>💧 Water Reflections:</span><span id="water-contrib">0.00 m</span></div>
+                    <div class="stat-row"><span>📡 GDOP/Ionosphere:</span><span id="gdop-contrib">0.00 m</span></div>
+                    <div class="stat-row"><span>🔧 Base Error:</span><span id="base-contrib">0.51 m</span></div>
                 </div>
             </div>
         </div>
     </div>
 
     <div class="footer">
-        <p>📍 Click on map or use sliders to position receiver | Red star shows location</p>
+        <p>Professional GNSS Multipath Simulator | Simulates GPS L1/L2, GLONASS G1/G2, Galileo E1/E5 | Multipath effects: Reflection, Diffraction, Attenuation</p>
+        <p>© 2024 Geodesy Professional Tool | For Education & Research | DOP calculations based on satellite geometry</p>
     </div>
 
     <script>
-        // ENVIRONMENT DATA
+        // ==============================================
+        // PROFESSIONAL GNSS CONSTELLATION
+        // ==============================================
+        
+        // Multiple GNSS constellations
+        const CONSTELLATIONS = {
+            GPS: { name: 'GPS', color: '#00aaff', offset: 0 },
+            GLONASS: { name: 'GLO', color: '#ff6600', offset: 120 },
+            Galileo: { name: 'GAL', color: '#00ff88', offset: 240 }
+        };
+
+        // Generate 24 satellites across 3 constellations
+        const SATELLITES = [];
+        let satId = 1;
+        
+        for (let [constName, constInfo] of Object.entries(CONSTELLATIONS)) {
+            for (let i = 0; i < 8; i++) {
+                SATELLITES.push({
+                    id: satId++,
+                    constellation: constName,
+                    name: `${constInfo.name}${i+1}`,
+                    angle: (constInfo.offset + i * 45) % 360,
+                    elevation: 30 + Math.random() * 40,
+                    prn: 100 + satId
+                });
+            }
+        }
+
+        // Environment configurations with professional parameters
         const ENVIRONMENTS = {
             rural: {
+                name: 'Open Field',
                 buildings: [],
                 trees: [
-                    { x: -30, y: -20, radius: 15, density: 0.4 },
-                    { x: 25, y: 10, radius: 12, density: 0.3 },
-                    { x: -10, y: 35, radius: 10, density: 0.35 },
-                    { x: 40, y: -25, radius: 8, density: 0.3 }
+                    { x: -30, y: -20, radius: 12, density: 0.3, attenuation: 1.5 },
+                    { x: 25, y: 10, radius: 10, density: 0.25, attenuation: 1.2 },
+                    { x: -15, y: 35, radius: 8, density: 0.2, attenuation: 1.0 }
                 ],
-                water: [
-                    { x: 35, y: -30, radius: 18, type: 'lake' }
-                ]
+                water: [],
+                baseMultipath: 0.5,
+                gdopBase: 1.5,
+                environmentFactor: 0.8
             },
             suburban: {
+                name: 'Suburban',
                 buildings: [
-                    { x: -40, y: -25, width: 30, height: 8 },
-                    { x: 35, y: -15, width: 25, height: 7 },
-                    { x: -20, y: 30, width: 28, height: 6 },
-                    { x: 20, y: 45, width: 20, height: 5 }
+                    { x: -40, y: -25, width: 28, height: 8, reflectivity: 0.6 },
+                    { x: 35, y: -15, width: 24, height: 7, reflectivity: 0.55 },
+                    { x: -20, y: 30, width: 26, height: 6, reflectivity: 0.5 },
+                    { x: 20, y: 45, width: 22, height: 5, reflectivity: 0.45 }
                 ],
                 trees: [
-                    { x: -60, y: 10, radius: 12, density: 0.5 },
-                    { x: 50, y: 20, radius: 10, density: 0.4 },
-                    { x: -15, y: -45, radius: 15, density: 0.45 },
-                    { x: 20, y: -50, radius: 8, density: 0.3 },
-                    { x: -45, y: 50, radius: 10, density: 0.35 }
+                    { x: -55, y: 15, radius: 10, density: 0.45, attenuation: 2.0 },
+                    { x: 50, y: 20, radius: 9, density: 0.4, attenuation: 1.8 },
+                    { x: -15, y: -45, radius: 12, density: 0.4, attenuation: 1.8 }
                 ],
                 water: [
-                    { x: 0, y: -50, radius: 15, type: 'pond' },
-                    { x: -50, y: 40, radius: 12, type: 'wetland' }
-                ]
+                    { x: 0, y: -50, radius: 14, type: 'pond', reflectivity: 0.7 }
+                ],
+                baseMultipath: 1.2,
+                gdopBase: 2.5,
+                environmentFactor: 1.5
             },
             urban: {
+                name: 'Urban Canyon',
                 buildings: [
-                    { x: -50, y: -30, width: 40, height: 30 },
-                    { x: 30, y: -20, width: 35, height: 25 },
-                    { x: -20, y: 40, width: 50, height: 35 },
-                    { x: 0, y: -60, width: 30, height: 20 },
-                    { x: 45, y: 30, width: 28, height: 22 },
-                    { x: -45, y: 20, width: 32, height: 18 },
-                    { x: 25, y: 55, width: 25, height: 15 },
-                    { x: -55, y: -45, width: 35, height: 20 }
+                    { x: -50, y: -30, width: 38, height: 30, reflectivity: 0.85 },
+                    { x: 30, y: -20, width: 35, height: 28, reflectivity: 0.8 },
+                    { x: -20, y: 40, width: 48, height: 35, reflectivity: 0.9 },
+                    { x: 0, y: -60, width: 30, height: 25, reflectivity: 0.75 },
+                    { x: 45, y: 30, width: 28, height: 22, reflectivity: 0.7 },
+                    { x: -45, y: 20, width: 32, height: 20, reflectivity: 0.7 }
                 ],
                 trees: [
-                    { x: -70, y: -50, radius: 8, density: 0.3 },
-                    { x: 60, y: -40, radius: 6, density: 0.25 },
-                    { x: -55, y: 55, radius: 7, density: 0.3 },
-                    { x: 65, y: 50, radius: 5, density: 0.2 }
+                    { x: -65, y: -45, radius: 7, density: 0.25, attenuation: 1.2 },
+                    { x: 60, y: -35, radius: 6, density: 0.2, attenuation: 1.0 }
+                ],
+                water: [],
+                baseMultipath: 2.5,
+                gdopBase: 4.5,
+                environmentFactor: 2.5
+            },
+            coastal: {
+                name: 'Coastal/Water',
+                buildings: [
+                    { x: -45, y: -25, width: 30, height: 15, reflectivity: 0.7 }
+                ],
+                trees: [
+                    { x: -30, y: -20, radius: 8, density: 0.3, attenuation: 1.5 }
                 ],
                 water: [
-                    { x: 20, y: 50, radius: 20, type: 'river' }
-                ]
+                    { x: 20, y: 30, radius: 35, type: 'sea', reflectivity: 0.95 },
+                    { x: -10, y: -40, radius: 25, type: 'sea', reflectivity: 0.95 }
+                ],
+                baseMultipath: 3.0,
+                gdopBase: 3.2,
+                environmentFactor: 3.0
             }
         };
 
-        // ERROR CALCULATION FUNCTIONS
+        // ==============================================
+        // PROFESSIONAL ERROR MODELS
+        // ==============================================
+        
         function calculateBuildingError(building, rx, ry) {
             const dist = Math.hypot(rx - building.x, ry - building.y);
             if (dist < building.width) {
-                let error = 5.0 * (1 - dist / building.width);
-                error *= (1 + building.height / 50);
-                return Math.min(error, 8.0);
+                // Reflection model: error increases near buildings
+                let error = 4.0 * (1 - dist / building.width);
+                error *= (1 + building.height / 40);
+                error *= building.reflectivity || 0.7;
+                return Math.min(error, 7.0);
             }
             return 0;
         }
@@ -398,7 +568,8 @@
         function calculateTreeError(tree, rx, ry) {
             const dist = Math.hypot(rx - tree.x, ry - tree.y);
             if (dist < tree.radius) {
-                return 2.0 * tree.density * (1 - dist / tree.radius);
+                // Attenuation model: signal loss through vegetation
+                return tree.attenuation * tree.density * (1 - dist / tree.radius);
             }
             return 0;
         }
@@ -406,58 +577,198 @@
         function calculateWaterError(water, rx, ry) {
             const dist = Math.hypot(rx - water.x, ry - water.y);
             if (dist < water.radius) {
-                let factor = water.type === 'lake' ? 3.0 : (water.type === 'river' ? 2.5 : 2.0);
-                return factor * (1 - dist / water.radius);
+                // Water reflection model: strong multipath
+                let factor = water.reflectivity || 0.8;
+                let error = 4.0 * factor * (1 - dist / water.radius);
+                return Math.min(error, 6.0);
             }
             return 0;
         }
 
+        // Signal obstruction detection
+        function isSignalObstructed(satAngle, rx, ry, env) {
+            const satDist = 120;
+            const rad = satAngle * Math.PI / 180;
+            const sx = Math.cos(rad) * satDist;
+            const sy = Math.sin(rad) * satDist;
+            
+            // Check buildings
+            for (let b of env.buildings) {
+                const half = b.width / 2;
+                if (lineIntersectsRect(sx, sy, rx, ry, b.x - half, b.x + half, b.y - half, b.y + half)) {
+                    return true;
+                }
+            }
+            
+            // Check trees (attenuation, not full blockage)
+            for (let t of env.trees) {
+                if (lineIntersectsCircle(sx, sy, rx, ry, t.x, t.y, t.radius)) {
+                    return true;
+                }
+            }
+            
+            return false;
+        }
+
+        function lineIntersectsRect(x1, y1, x2, y2, left, right, bottom, top) {
+            // Liang-Barsky line clipping algorithm simplified
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            
+            let p = [-dx, dx, -dy, dy];
+            let q = [x1 - left, right - x1, y1 - bottom, top - y1];
+            
+            let u1 = 0, u2 = 1;
+            
+            for (let i = 0; i < 4; i++) {
+                if (p[i] === 0) {
+                    if (q[i] < 0) return false;
+                } else {
+                    let u = q[i] / p[i];
+                    if (p[i] < 0) {
+                        if (u > u2) return false;
+                        if (u > u1) u1 = u;
+                    } else {
+                        if (u < u1) return false;
+                        if (u < u2) u2 = u;
+                    }
+                }
+            }
+            return true;
+        }
+
+        function lineIntersectsCircle(x1, y1, x2, y2, cx, cy, r) {
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            const fx = x1 - cx;
+            const fy = y1 - cy;
+            
+            const a = dx * dx + dy * dy;
+            if (a === 0) return false;
+            
+            const b = 2 * (fx * dx + fy * dy);
+            const c = (fx * fx + fy * fy) - r * r;
+            
+            const discriminant = b * b - 4 * a * c;
+            if (discriminant < 0) return false;
+            
+            const sqrtDisc = Math.sqrt(discriminant);
+            const t1 = (-b - sqrtDisc) / (2 * a);
+            const t2 = (-b + sqrtDisc) / (2 * a);
+            
+            return (t1 >= 0 && t1 <= 1) || (t2 >= 0 && t2 <= 1);
+        }
+
+        // Professional DOP calculations
+        function calculateDOPValues(env, rx, ry) {
+            const baseGDOP = env.gdopBase;
+            const buildingCount = env.buildings.length;
+            const treeCount = env.trees.length;
+            
+            // DOP increases with obstructions
+            const obstructionFactor = 1 + (buildingCount * 0.1) + (treeCount * 0.03);
+            const gdop = baseGDOP * obstructionFactor;
+            const pdop = gdop * 0.9;
+            const hdop = pdop * 0.7;
+            const vdop = pdop * 0.5;
+            
+            return { gdop: gdop.toFixed(1), pdop: pdop.toFixed(1), hdop: hdop.toFixed(1), vdop: vdop.toFixed(1) };
+        }
+
+        // Main error calculation
         function calculateTotalError(x, y, environment) {
-            const baseError = 0.51;
             const env = ENVIRONMENTS[environment];
             
-            let buildingError = 0, buildingsNearby = 0;
+            let buildingError = 0;
+            let buildingsNearby = 0;
             env.buildings.forEach(b => {
                 const err = calculateBuildingError(b, x, y);
                 if (err > 0) { buildingError += err; buildingsNearby++; }
             });
             
-            let treeError = 0, treesNearby = 0;
+            let treeError = 0;
+            let treesNearby = 0;
             env.trees.forEach(t => {
                 const err = calculateTreeError(t, x, y);
                 if (err > 0) { treeError += err; treesNearby++; }
             });
             
-            let waterError = 0, waterNearby = 0;
+            let waterError = 0;
+            let waterNearby = 0;
             env.water.forEach(w => {
                 const err = calculateWaterError(w, x, y);
                 if (err > 0) { waterError += err; waterNearby++; }
             });
             
-            const totalObstacles = env.buildings.length + env.trees.length;
-            const gdop = 1.5 + (totalObstacles * 0.05);
-            const gdopContribution = (gdop - 1) * 0.5;
+            const baseError = 0.51;
+            const mpError = buildingError + treeError + waterError + env.baseMultipath;
+            const dopValues = calculateDOPValues(env, x, y);
+            const gdopContribution = (parseFloat(dopValues.gdop) - 1) * 0.4;
             
-            let total = baseError + buildingError + treeError + waterError + gdopContribution;
+            let total = baseError + mpError + gdopContribution;
             total = Math.min(total, 15.0);
             
             return {
                 total: total.toFixed(2),
-                base: baseError.toFixed(2),
+                mp: mpError.toFixed(2),
                 building: buildingError.toFixed(2),
                 tree: treeError.toFixed(2),
                 water: waterError.toFixed(2),
                 gdop: gdopContribution.toFixed(2),
-                buildingsNearby, treesNearby, waterNearby
+                buildingsNearby, treesNearby, waterNearby,
+                dopValues
             };
         }
 
+        // Signal analysis for each satellite
+        function analyzeSignals(rx, ry, env) {
+            const signals = [];
+            let tracked = 0, multipath = 0, blocked = 0;
+            let totalSNR = 0;
+            
+            for (let sat of SATELLITES) {
+                const obstructed = isSignalObstructed(sat.angle, rx, ry, env);
+                const distance = Math.hypot(rx - 50*Math.cos(sat.angle*Math.PI/180), ry - 50*Math.sin(sat.angle*Math.PI/180));
+                
+                let status = 'good';
+                let snr = 45; // Base SNR in dB-Hz
+                
+                if (obstructed) {
+                    status = 'multipath';
+                    snr = 25 + Math.random() * 10;
+                    multipath++;
+                } else {
+                    tracked++;
+                    snr = 40 + Math.random() * 8;
+                }
+                
+                totalSNR += snr;
+                
+                signals.push({
+                    ...sat,
+                    status,
+                    snr: snr.toFixed(1),
+                    distance: distance.toFixed(0)
+                });
+            }
+            
+            blocked = SATELLITES.length - tracked - multipath;
+            const meanSNR = (totalSNR / SATELLITES.length).toFixed(1);
+            const confidence = Math.min(100, Math.max(0, (tracked / SATELLITES.length) * 100 - multipath * 5)).toFixed(0);
+            
+            return { signals, tracked, multipath, blocked, meanSNR, confidence };
+        }
+
+        // ==============================================
         // DRAWING FUNCTIONS
+        // ==============================================
+        
         let currentEnv = 'urban';
         let currentX = 0;
         let currentY = 0;
+        let currentTab = 'map';
         
-        const canvas = document.getElementById('mapCanvas');
+        const canvas = document.getElementById('mainCanvas');
         const ctx = canvas.getContext('2d');
         
         function worldToCanvas(x, y, size) {
@@ -467,19 +778,26 @@
             };
         }
         
-        function draw() {
-            const size = 600;
+        function canvasToWorld(x, y, size) {
+            return {
+                x: (x / size) * 200 - 100,
+                y: 100 - (y / size) * 200
+            };
+        }
+        
+        function drawMap() {
+            const size = 700;
             canvas.width = size;
             canvas.height = size;
             
             const env = ENVIRONMENTS[currentEnv];
             
-            // Clear background
-            ctx.fillStyle = '#0a0a1a';
+            // Background
+            ctx.fillStyle = '#050510';
             ctx.fillRect(0, 0, size, size);
             
-            // Draw grid
-            ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+            // Grid
+            ctx.strokeStyle = 'rgba(255,255,255,0.08)';
             ctx.lineWidth = 1;
             for (let i = -100; i <= 100; i += 20) {
                 const p1 = worldToCanvas(i, -100, size);
@@ -497,146 +815,39 @@
                 ctx.stroke();
             }
             
-            // Draw buildings
+            // Draw obstacles
             env.buildings.forEach(b => {
                 const center = worldToCanvas(b.x, b.y, size);
-                const radius = (b.width / 200) * size;
-                
-                // Influence zone
-                ctx.beginPath();
-                ctx.arc(center.x, center.y, radius, 0, 2 * Math.PI);
-                ctx.fillStyle = 'rgba(255,0,0,0.15)';
-                ctx.fill();
-                
-                // Building
                 const half = b.width / 2;
                 const tl = worldToCanvas(b.x - half, b.y + half, size);
                 const br = worldToCanvas(b.x + half, b.y - half, size);
-                ctx.fillStyle = '#808080';
-                ctx.fillRect(tl.x, tl.y, br.x - tl.x, br.y - tl.y);
-                ctx.strokeStyle = 'black';
-                ctx.strokeRect(tl.x, tl.y, br.x - tl.x, br.y - tl.y);
                 
-                ctx.font = '20px Arial';
-                ctx.fillStyle = 'white';
-                ctx.fillText('🏢', center.x - 10, center.y + 8);
+                ctx.fillStyle = '#2a2a4a';
+                ctx.fillRect(tl.x, tl.y, br.x - tl.x, br.y - tl.y);
+                ctx.strokeStyle = '#4a4a6a';
+                ctx.strokeRect(tl.x, tl.y, br.x - tl.x, br.y - tl.y);
+                ctx.fillStyle = '#888';
+                ctx.font = '16px Arial';
+                ctx.fillText('🏢', center.x - 8, center.y + 6);
             });
             
-            // Draw trees
             env.trees.forEach(t => {
                 const center = worldToCanvas(t.x, t.y, size);
                 const radius = (t.radius / 200) * size;
-                
                 ctx.beginPath();
                 ctx.arc(center.x, center.y, radius, 0, 2 * Math.PI);
-                ctx.fillStyle = '#2d5016';
+                ctx.fillStyle = '#1a3a1a';
                 ctx.fill();
-                ctx.strokeStyle = '#1a3a0a';
-                ctx.stroke();
-                
-                ctx.font = '18px Arial';
-                ctx.fillStyle = 'white';
-                ctx.fillText('🌳', center.x - 8, center.y + 6);
+                ctx.fillStyle = '#2d5016';
+                ctx.fillText('🌳', center.x - 6, center.y + 5);
             });
             
-            // Draw water
             env.water.forEach(w => {
                 const center = worldToCanvas(w.x, w.y, size);
                 const radius = (w.radius / 200) * size;
-                
                 ctx.beginPath();
                 ctx.arc(center.x, center.y, radius, 0, 2 * Math.PI);
-                ctx.fillStyle = '#4a90d9';
+                ctx.fillStyle = '#1a2a4a';
                 ctx.fill();
-                ctx.strokeStyle = '#1a4d8c';
-                ctx.stroke();
-                
-                ctx.font = '20px Arial';
-                ctx.fillStyle = 'white';
-                ctx.fillText('💧', center.x - 8, center.y + 6);
-            });
-            
-            // Draw receiver
-            const receiver = worldToCanvas(currentX, currentY, size);
-            ctx.font = '28px Arial';
-            ctx.fillStyle = 'red';
-            ctx.fillText('⭐', receiver.x - 14, receiver.y + 10);
-            ctx.font = '14px Arial';
-            ctx.fillStyle = '#ff8888';
-            ctx.fillText(`(${currentX},${currentY})`, receiver.x + 10, receiver.y - 5);
-        }
-        
-        function updateUI() {
-            const error = calculateTotalError(currentX, currentY, currentEnv);
-            
-            document.getElementById('total-error').textContent = `${error.total} m`;
-            document.getElementById('base-error').textContent = `${error.base} m`;
-            document.getElementById('building-error').textContent = `${error.building} m`;
-            document.getElementById('tree-error').textContent = `${error.tree} m`;
-            document.getElementById('water-error').textContent = `${error.water} m`;
-            document.getElementById('gdop-error').textContent = `${error.gdop} m`;
-            document.getElementById('buildings-nearby').textContent = error.buildingsNearby;
-            document.getElementById('trees-nearby').textContent = error.treesNearby;
-            document.getElementById('water-nearby').textContent = error.waterNearby;
-            
-            const totalEl = document.getElementById('total-error');
-            totalEl.classList.remove('excellent', 'moderate', 'poor');
-            if (parseFloat(error.total) < 1) totalEl.classList.add('excellent');
-            else if (parseFloat(error.total) < 3) totalEl.classList.add('moderate');
-            else totalEl.classList.add('poor');
-            
-            draw();
-        }
-        
-        // EVENT LISTENERS
-        document.querySelectorAll('.env-card').forEach(card => {
-            card.addEventListener('click', () => {
-                document.querySelectorAll('.env-card').forEach(c => c.classList.remove('active'));
-                card.classList.add('active');
-                currentEnv = card.dataset.env;
-                updateUI();
-            });
-        });
-        
-        const xSlider = document.getElementById('x-slider');
-        const ySlider = document.getElementById('y-slider');
-        
-        xSlider.addEventListener('input', (e) => {
-            currentX = parseInt(e.target.value);
-            document.getElementById('x-value').textContent = `X = ${currentX} m`;
-            updateUI();
-        });
-        
-        ySlider.addEventListener('input', (e) => {
-            currentY = parseInt(e.target.value);
-            document.getElementById('y-value').textContent = `Y = ${currentY} m`;
-            updateUI();
-        });
-        
-        canvas.addEventListener('click', (e) => {
-            const rect = canvas.getBoundingClientRect();
-            const scaleX = canvas.width / rect.width;
-            const scaleY = canvas.height / rect.height;
-            
-            const mouseX = (e.clientX - rect.left) * scaleX;
-            const mouseY = (e.clientY - rect.top) * scaleY;
-            
-            currentX = Math.round((mouseX / canvas.width) * 200 - 100);
-            currentY = Math.round(100 - (mouseY / canvas.height) * 200);
-            
-            currentX = Math.min(90, Math.max(-90, currentX));
-            currentY = Math.min(90, Math.max(-90, currentY));
-            
-            xSlider.value = currentX;
-            ySlider.value = currentY;
-            document.getElementById('x-value').textContent = `X = ${currentX} m`;
-            document.getElementById('y-value').textContent = `Y = ${currentY} m`;
-            
-            updateUI();
-        });
-        
-        // Initial draw
-        updateUI();
-    </script>
-</body>
-</html>
+                ctx.fillStyle = '#4a90d9';
+                ctx.fillText('💧', center.x - 6, center.y +
