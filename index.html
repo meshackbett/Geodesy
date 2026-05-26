@@ -3,25 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GNSS Multipath Simulator</title>
+    <title>GNSS Multipath Simulator | GPS Error from Buildings, Trees & Water</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #0a0a2a 0%, #1a1a3e 100%);
             color: #fff;
             min-height: 100vh;
         }
+
         .header {
             background: linear-gradient(90deg, #0f3460, #1a1a2e);
             padding: 20px;
             text-align: center;
             box-shadow: 0 4px 20px rgba(0,0,0,0.3);
         }
-        .header h1 { font-size: 2em; margin-bottom: 5px; }
-        .header h1 span { color: #4fc3f7; }
-        .container { max-width: 1400px; margin: 20px auto; padding: 20px; }
-        
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .header h1 span {
+            color: #4fc3f7;
+        }
+
+        .header p {
+            color: #aaa;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
         .env-selector {
             display: flex;
             justify-content: center;
@@ -29,6 +51,7 @@
             margin-bottom: 30px;
             flex-wrap: wrap;
         }
+
         .env-card {
             background: rgba(30, 30, 50, 0.9);
             border-radius: 15px;
@@ -39,93 +62,190 @@
             text-align: center;
             min-width: 150px;
         }
-        .env-card:hover { transform: translateY(-5px); }
+
+        .env-card:hover {
+            transform: translateY(-5px);
+        }
+
         .env-card.active {
             border-color: #4fc3f7;
             background: rgba(79, 195, 247, 0.2);
         }
-        .env-card .icon { font-size: 2.5em; }
-        .env-card .name { font-size: 1.2em; margin-top: 10px; font-weight: bold; }
-        
+
+        .env-card .icon {
+            font-size: 2.5em;
+        }
+
+        .env-card .name {
+            font-size: 1.2em;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
         .main-grid {
             display: grid;
             grid-template-columns: 1fr 350px;
             gap: 20px;
         }
-        .viz-panel {
+
+        .canvas-container {
             background: rgba(20, 20, 40, 0.9);
             border-radius: 15px;
             padding: 20px;
         }
+
+        .canvas-container h3 {
+            margin-bottom: 15px;
+            color: #4fc3f7;
+        }
+
+        canvas {
+            width: 100%;
+            background: #0a0a1a;
+            border-radius: 10px;
+            cursor: crosshair;
+            border: 1px solid rgba(79, 195, 247, 0.3);
+        }
+
         .controls-panel {
             background: rgba(30, 30, 50, 0.9);
             border-radius: 15px;
             padding: 20px;
         }
+
         .controls-panel h3 {
             margin-bottom: 20px;
             color: #4fc3f7;
             border-left: 3px solid #4fc3f7;
             padding-left: 10px;
         }
-        .coord-control { margin-bottom: 20px; }
-        .coord-control label { display: block; margin-bottom: 5px; color: #ccc; }
+
+        .coord-control {
+            margin-bottom: 20px;
+        }
+
+        .coord-control label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ccc;
+        }
+
         .coord-control input {
             width: 100%;
             padding: 10px;
-            background: rgba(0,0,0,0.5);
+            background: rgba(0, 0, 0, 0.5);
             border: 1px solid #4fc3f7;
             border-radius: 8px;
             color: white;
         }
-        input[type="range"] { cursor: pointer; }
-        .coord-value { text-align: center; margin-top: 5px; color: #4fc3f7; }
-        
-        .update-btn {
-            width: 100%;
-            padding: 12px;
-            background: linear-gradient(90deg, #4fc3f7, #2196f3);
-            border: none;
-            border-radius: 8px;
-            color: white;
-            font-size: 1em;
-            font-weight: bold;
+
+        input[type="range"] {
             cursor: pointer;
-            margin-top: 20px;
         }
-        .results { margin-top: 25px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2); }
-        .total-error { text-align: center; margin-bottom: 20px; }
-        .total-error .value { font-size: 3em; font-weight: bold; }
-        .value.excellent { color: #4caf50; }
-        .value.moderate { color: #ff9800; }
-        .value.poor { color: #f44336; }
-        
+
+        .coord-value {
+            text-align: center;
+            margin-top: 5px;
+            color: #4fc3f7;
+            font-weight: bold;
+        }
+
+        .results {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .total-error {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .total-error .value {
+            font-size: 3em;
+            font-weight: bold;
+        }
+
+        .value.excellent {
+            color: #4caf50;
+        }
+
+        .value.moderate {
+            color: #ff9800;
+        }
+
+        .value.poor {
+            color: #f44336;
+        }
+
         .error-breakdown {
-            background: rgba(0,0,0,0.3);
+            background: rgba(0, 0, 0, 0.3);
             border-radius: 10px;
             padding: 15px;
         }
+
         .breakdown-item {
             display: flex;
             justify-content: space-between;
             padding: 8px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
+
         .nearby-stats {
             display: flex;
             justify-content: space-around;
             margin-top: 15px;
             padding: 10px;
-            background: rgba(0,0,0,0.3);
+            background: rgba(0, 0, 0, 0.3);
             border-radius: 10px;
         }
-        .nearby-stat { text-align: center; }
-        .nearby-stat .count { font-size: 1.2em; font-weight: bold; color: #4fc3f7; }
-        .viz-image { width: 100%; border-radius: 10px; }
-        .footer { text-align: center; padding: 20px; color: #666; font-size: 0.85em; }
-        
+
+        .nearby-stat {
+            text-align: center;
+        }
+
+        .nearby-stat .count {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #4fc3f7;
+        }
+
+        .legend {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .legend h4 {
+            margin-bottom: 10px;
+            color: #aaa;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 0.85em;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.85em;
+        }
+
         @media (max-width: 900px) {
-            .main-grid { grid-template-columns: 1fr; }
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -152,13 +272,21 @@
         </div>
 
         <div class="main-grid">
-            <div class="viz-panel">
-                <img id="layout-image" class="viz-image" alt="Environment Layout">
+            <div class="canvas-container">
+                <h3>🗺️ Environment Layout</h3>
+                <canvas id="mapCanvas" width="600" height="600"></canvas>
+                <div class="legend">
+                    <h4>Legend:</h4>
+                    <div class="legend-item"><div class="legend-color" style="background:#808080;"></div> Building</div>
+                    <div class="legend-item"><div class="legend-color" style="background:#2d5016;"></div> Tree</div>
+                    <div class="legend-item"><div class="legend-color" style="background:#4a90d9;"></div> Water</div>
+                    <div class="legend-item"><div class="legend-color" style="background:red;"></div> GPS Receiver</div>
+                </div>
             </div>
 
             <div class="controls-panel">
                 <h3>📍 Receiver Position</h3>
-                
+
                 <div class="coord-control">
                     <label>X Position (meters)</label>
                     <input type="range" id="x-slider" min="-90" max="90" value="0" step="5">
@@ -171,8 +299,6 @@
                     <div class="coord-value" id="y-value">Y = 0 m</div>
                 </div>
 
-                <button class="update-btn" id="update-btn">🔄 Update Simulation</button>
-
                 <div class="results">
                     <div class="total-error">
                         <div>Total Position Error</div>
@@ -180,10 +306,10 @@
                     </div>
 
                     <div class="error-breakdown">
-                        <div class="breakdown-item"><span>📡 Base GNSS Error</span><span id="base-error">0.00 m</span></div>
-                        <div class="breakdown-item"><span>🏢 Building Multipath</span><span id="building-error">0.00 m</span></div>
-                        <div class="breakdown-item"><span>🌳 Tree Attenuation</span><span id="tree-error">0.00 m</span></div>
-                        <div class="breakdown-item"><span>💧 Water Reflection</span><span id="water-error">0.00 m</span></div>
+                        <div class="breakdown-item"><span>📡 Base Error</span><span id="base-error">0.00 m</span></div>
+                        <div class="breakdown-item"><span>🏢 Buildings</span><span id="building-error">0.00 m</span></div>
+                        <div class="breakdown-item"><span>🌳 Trees</span><span id="tree-error">0.00 m</span></div>
+                        <div class="breakdown-item"><span>💧 Water</span><span id="water-error">0.00 m</span></div>
                         <div class="breakdown-item"><span>📐 GDOP</span><span id="gdop-error">0.00 m</span></div>
                     </div>
 
@@ -198,80 +324,319 @@
     </div>
 
     <div class="footer">
-        <p>📍 Simulates GNSS multipath errors from buildings (reflections), trees (signal attenuation), and water bodies (reflections)</p>
+        <p>📍 Click on map or use sliders to position receiver | Red star shows location</p>
     </div>
 
     <script>
+        // ENVIRONMENT DATA
+        const ENVIRONMENTS = {
+            rural: {
+                buildings: [],
+                trees: [
+                    { x: -30, y: -20, radius: 15, density: 0.4 },
+                    { x: 25, y: 10, radius: 12, density: 0.3 },
+                    { x: -10, y: 35, radius: 10, density: 0.35 },
+                    { x: 40, y: -25, radius: 8, density: 0.3 }
+                ],
+                water: [
+                    { x: 35, y: -30, radius: 18, type: 'lake' }
+                ]
+            },
+            suburban: {
+                buildings: [
+                    { x: -40, y: -25, width: 30, height: 8 },
+                    { x: 35, y: -15, width: 25, height: 7 },
+                    { x: -20, y: 30, width: 28, height: 6 },
+                    { x: 20, y: 45, width: 20, height: 5 }
+                ],
+                trees: [
+                    { x: -60, y: 10, radius: 12, density: 0.5 },
+                    { x: 50, y: 20, radius: 10, density: 0.4 },
+                    { x: -15, y: -45, radius: 15, density: 0.45 },
+                    { x: 20, y: -50, radius: 8, density: 0.3 },
+                    { x: -45, y: 50, radius: 10, density: 0.35 }
+                ],
+                water: [
+                    { x: 0, y: -50, radius: 15, type: 'pond' },
+                    { x: -50, y: 40, radius: 12, type: 'wetland' }
+                ]
+            },
+            urban: {
+                buildings: [
+                    { x: -50, y: -30, width: 40, height: 30 },
+                    { x: 30, y: -20, width: 35, height: 25 },
+                    { x: -20, y: 40, width: 50, height: 35 },
+                    { x: 0, y: -60, width: 30, height: 20 },
+                    { x: 45, y: 30, width: 28, height: 22 },
+                    { x: -45, y: 20, width: 32, height: 18 },
+                    { x: 25, y: 55, width: 25, height: 15 },
+                    { x: -55, y: -45, width: 35, height: 20 }
+                ],
+                trees: [
+                    { x: -70, y: -50, radius: 8, density: 0.3 },
+                    { x: 60, y: -40, radius: 6, density: 0.25 },
+                    { x: -55, y: 55, radius: 7, density: 0.3 },
+                    { x: 65, y: 50, radius: 5, density: 0.2 }
+                ],
+                water: [
+                    { x: 20, y: 50, radius: 20, type: 'river' }
+                ]
+            }
+        };
+
+        // ERROR CALCULATION FUNCTIONS
+        function calculateBuildingError(building, rx, ry) {
+            const dist = Math.hypot(rx - building.x, ry - building.y);
+            if (dist < building.width) {
+                let error = 5.0 * (1 - dist / building.width);
+                error *= (1 + building.height / 50);
+                return Math.min(error, 8.0);
+            }
+            return 0;
+        }
+
+        function calculateTreeError(tree, rx, ry) {
+            const dist = Math.hypot(rx - tree.x, ry - tree.y);
+            if (dist < tree.radius) {
+                return 2.0 * tree.density * (1 - dist / tree.radius);
+            }
+            return 0;
+        }
+
+        function calculateWaterError(water, rx, ry) {
+            const dist = Math.hypot(rx - water.x, ry - water.y);
+            if (dist < water.radius) {
+                let factor = water.type === 'lake' ? 3.0 : (water.type === 'river' ? 2.5 : 2.0);
+                return factor * (1 - dist / water.radius);
+            }
+            return 0;
+        }
+
+        function calculateTotalError(x, y, environment) {
+            const baseError = 0.51;
+            const env = ENVIRONMENTS[environment];
+            
+            let buildingError = 0, buildingsNearby = 0;
+            env.buildings.forEach(b => {
+                const err = calculateBuildingError(b, x, y);
+                if (err > 0) { buildingError += err; buildingsNearby++; }
+            });
+            
+            let treeError = 0, treesNearby = 0;
+            env.trees.forEach(t => {
+                const err = calculateTreeError(t, x, y);
+                if (err > 0) { treeError += err; treesNearby++; }
+            });
+            
+            let waterError = 0, waterNearby = 0;
+            env.water.forEach(w => {
+                const err = calculateWaterError(w, x, y);
+                if (err > 0) { waterError += err; waterNearby++; }
+            });
+            
+            const totalObstacles = env.buildings.length + env.trees.length;
+            const gdop = 1.5 + (totalObstacles * 0.05);
+            const gdopContribution = (gdop - 1) * 0.5;
+            
+            let total = baseError + buildingError + treeError + waterError + gdopContribution;
+            total = Math.min(total, 15.0);
+            
+            return {
+                total: total.toFixed(2),
+                base: baseError.toFixed(2),
+                building: buildingError.toFixed(2),
+                tree: treeError.toFixed(2),
+                water: waterError.toFixed(2),
+                gdop: gdopContribution.toFixed(2),
+                buildingsNearby, treesNearby, waterNearby
+            };
+        }
+
+        // DRAWING FUNCTIONS
         let currentEnv = 'urban';
         let currentX = 0;
         let currentY = 0;
-
+        
+        const canvas = document.getElementById('mapCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        function worldToCanvas(x, y, size) {
+            return {
+                x: ((x + 100) / 200) * size,
+                y: ((100 - y) / 200) * size
+            };
+        }
+        
+        function draw() {
+            const size = 600;
+            canvas.width = size;
+            canvas.height = size;
+            
+            const env = ENVIRONMENTS[currentEnv];
+            
+            // Clear background
+            ctx.fillStyle = '#0a0a1a';
+            ctx.fillRect(0, 0, size, size);
+            
+            // Draw grid
+            ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+            ctx.lineWidth = 1;
+            for (let i = -100; i <= 100; i += 20) {
+                const p1 = worldToCanvas(i, -100, size);
+                const p2 = worldToCanvas(i, 100, size);
+                ctx.beginPath();
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.stroke();
+                
+                const p3 = worldToCanvas(-100, i, size);
+                const p4 = worldToCanvas(100, i, size);
+                ctx.beginPath();
+                ctx.moveTo(p3.x, p3.y);
+                ctx.lineTo(p4.x, p4.y);
+                ctx.stroke();
+            }
+            
+            // Draw buildings
+            env.buildings.forEach(b => {
+                const center = worldToCanvas(b.x, b.y, size);
+                const radius = (b.width / 200) * size;
+                
+                // Influence zone
+                ctx.beginPath();
+                ctx.arc(center.x, center.y, radius, 0, 2 * Math.PI);
+                ctx.fillStyle = 'rgba(255,0,0,0.15)';
+                ctx.fill();
+                
+                // Building
+                const half = b.width / 2;
+                const tl = worldToCanvas(b.x - half, b.y + half, size);
+                const br = worldToCanvas(b.x + half, b.y - half, size);
+                ctx.fillStyle = '#808080';
+                ctx.fillRect(tl.x, tl.y, br.x - tl.x, br.y - tl.y);
+                ctx.strokeStyle = 'black';
+                ctx.strokeRect(tl.x, tl.y, br.x - tl.x, br.y - tl.y);
+                
+                ctx.font = '20px Arial';
+                ctx.fillStyle = 'white';
+                ctx.fillText('🏢', center.x - 10, center.y + 8);
+            });
+            
+            // Draw trees
+            env.trees.forEach(t => {
+                const center = worldToCanvas(t.x, t.y, size);
+                const radius = (t.radius / 200) * size;
+                
+                ctx.beginPath();
+                ctx.arc(center.x, center.y, radius, 0, 2 * Math.PI);
+                ctx.fillStyle = '#2d5016';
+                ctx.fill();
+                ctx.strokeStyle = '#1a3a0a';
+                ctx.stroke();
+                
+                ctx.font = '18px Arial';
+                ctx.fillStyle = 'white';
+                ctx.fillText('🌳', center.x - 8, center.y + 6);
+            });
+            
+            // Draw water
+            env.water.forEach(w => {
+                const center = worldToCanvas(w.x, w.y, size);
+                const radius = (w.radius / 200) * size;
+                
+                ctx.beginPath();
+                ctx.arc(center.x, center.y, radius, 0, 2 * Math.PI);
+                ctx.fillStyle = '#4a90d9';
+                ctx.fill();
+                ctx.strokeStyle = '#1a4d8c';
+                ctx.stroke();
+                
+                ctx.font = '20px Arial';
+                ctx.fillStyle = 'white';
+                ctx.fillText('💧', center.x - 8, center.y + 6);
+            });
+            
+            // Draw receiver
+            const receiver = worldToCanvas(currentX, currentY, size);
+            ctx.font = '28px Arial';
+            ctx.fillStyle = 'red';
+            ctx.fillText('⭐', receiver.x - 14, receiver.y + 10);
+            ctx.font = '14px Arial';
+            ctx.fillStyle = '#ff8888';
+            ctx.fillText(`(${currentX},${currentY})`, receiver.x + 10, receiver.y - 5);
+        }
+        
+        function updateUI() {
+            const error = calculateTotalError(currentX, currentY, currentEnv);
+            
+            document.getElementById('total-error').textContent = `${error.total} m`;
+            document.getElementById('base-error').textContent = `${error.base} m`;
+            document.getElementById('building-error').textContent = `${error.building} m`;
+            document.getElementById('tree-error').textContent = `${error.tree} m`;
+            document.getElementById('water-error').textContent = `${error.water} m`;
+            document.getElementById('gdop-error').textContent = `${error.gdop} m`;
+            document.getElementById('buildings-nearby').textContent = error.buildingsNearby;
+            document.getElementById('trees-nearby').textContent = error.treesNearby;
+            document.getElementById('water-nearby').textContent = error.waterNearby;
+            
+            const totalEl = document.getElementById('total-error');
+            totalEl.classList.remove('excellent', 'moderate', 'poor');
+            if (parseFloat(error.total) < 1) totalEl.classList.add('excellent');
+            else if (parseFloat(error.total) < 3) totalEl.classList.add('moderate');
+            else totalEl.classList.add('poor');
+            
+            draw();
+        }
+        
+        // EVENT LISTENERS
         document.querySelectorAll('.env-card').forEach(card => {
             card.addEventListener('click', () => {
                 document.querySelectorAll('.env-card').forEach(c => c.classList.remove('active'));
                 card.classList.add('active');
                 currentEnv = card.dataset.env;
-                updateAll();
+                updateUI();
             });
         });
-
+        
         const xSlider = document.getElementById('x-slider');
         const ySlider = document.getElementById('y-slider');
         
         xSlider.addEventListener('input', (e) => {
             currentX = parseInt(e.target.value);
             document.getElementById('x-value').textContent = `X = ${currentX} m`;
-            updateAll();
+            updateUI();
         });
         
         ySlider.addEventListener('input', (e) => {
             currentY = parseInt(e.target.value);
             document.getElementById('y-value').textContent = `Y = ${currentY} m`;
-            updateAll();
+            updateUI();
         });
-
-        document.getElementById('update-btn').addEventListener('click', () => updateAll());
-
-        async function updateLayout() {
-            const img = document.getElementById('layout-image');
-            img.src = `/api/layout/${currentEnv}/${currentX}/${currentY}?t=${Date.now()}`;
-        }
-
-        async function updateError() {
-            try {
-                const response = await fetch('/api/calculate', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ x: currentX, y: currentY, environment: currentEnv })
-                });
-                const data = await response.json();
-                
-                document.getElementById('total-error').textContent = `${data.total} m`;
-                document.getElementById('base-error').textContent = `${data.base} m`;
-                document.getElementById('building-error').textContent = `${data.building} m`;
-                document.getElementById('tree-error').textContent = `${data.tree} m`;
-                document.getElementById('water-error').textContent = `${data.water} m`;
-                document.getElementById('gdop-error').textContent = `${data.gdop} m`;
-                document.getElementById('buildings-nearby').textContent = data.buildings_nearby;
-                document.getElementById('trees-nearby').textContent = data.trees_nearby;
-                document.getElementById('water-nearby').textContent = data.water_nearby;
-                
-                const totalEl = document.getElementById('total-error');
-                totalEl.classList.remove('excellent', 'moderate', 'poor');
-                if (data.total < 1) totalEl.classList.add('excellent');
-                else if (data.total < 3) totalEl.classList.add('moderate');
-                else totalEl.classList.add('poor');
-            } catch (error) {
-                console.error('Error:', error);
-            }
-        }
-
-        async function updateAll() {
-            await updateError();
-            await updateLayout();
-        }
-
-        updateAll();
+        
+        canvas.addEventListener('click', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            
+            const mouseX = (e.clientX - rect.left) * scaleX;
+            const mouseY = (e.clientY - rect.top) * scaleY;
+            
+            currentX = Math.round((mouseX / canvas.width) * 200 - 100);
+            currentY = Math.round(100 - (mouseY / canvas.height) * 200);
+            
+            currentX = Math.min(90, Math.max(-90, currentX));
+            currentY = Math.min(90, Math.max(-90, currentY));
+            
+            xSlider.value = currentX;
+            ySlider.value = currentY;
+            document.getElementById('x-value').textContent = `X = ${currentX} m`;
+            document.getElementById('y-value').textContent = `Y = ${currentY} m`;
+            
+            updateUI();
+        });
+        
+        // Initial draw
+        updateUI();
     </script>
 </body>
 </html>
